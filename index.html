@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sugar Rey Alesna — Automation & AI Specialist</title>
+  <meta name="description" content="Sugar Rey Alesna — Automation specialist, GHL expert, and AI tools builder based in the Philippines." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Clash+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <style>
+    :root {
+      --bg: #060810;
+      --bg2: #0c0f1a;
+      --bg3: #111525;
+      --accent: #00f5c4;
+      --accent2: #ff6b35;
+      --accent3: #7c3aed;
+      --text: #e8edf5;
+      --muted: #6b7a99;
+      --border: rgba(255,255,255,0.06);
+      --font-head: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --glow: 0 0 40px rgba(0,245,196,0.15);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { font-family: var(--font-head); background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.7; }
+    a { color: inherit; text-decoration: none; transition: all 0.3s ease; }
+
+    /* NOISE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: 0.4;
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+    /* NAV */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 20px 0;
+      transition: all 0.3s ease;
+    }
+    #nav.scrolled {
+      background: rgba(6,8,16,0.85);
+      backdrop-filter: blur(20px);
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--accent);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-logo span { color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { font-size: 0.85rem; color: var(--muted); font-weight: 500; letter-spacing: 0.5px; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent); color: var(--bg) !important;
+      padding: 8px 20px; border-radius: 6px;
+      font-size: 0.82rem; font-weight: 700;
+    }
+    .nav-cta:hover { box-shadow: 0 0 20px rgba(0,245,196,0.4); transform: translateY(-1px); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 120px 0 80px;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,245,196,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,245,196,0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    .hero-glow-1 {
+      position: absolute; top: -200px; right: -200px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,245,196,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-glow-2 {
+      position: absolute; bottom: -100px; left: -100px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,58,237,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,245,196,0.06); border: 1px solid rgba(0,245,196,0.2);
+      color: var(--accent); padding: 6px 16px; border-radius: 50px;
+      font-family: var(--font-mono); font-size: 0.78rem;
+      margin-bottom: 28px; letter-spacing: 1px;
+    }
+    .badge-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: blink 1.5s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .hero-name {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 700; line-height: 1;
+      letter-spacing: -2px; margin-bottom: 8px;
+    }
+    .hero-name .accent { color: var(--accent); }
+    .hero-title-row {
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 24px; flex-wrap: wrap;
+    }
+    .hero-role {
+      font-family: var(--font-mono);
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: var(--muted); letter-spacing: 2px;
+    }
+    .hero-divider { width: 40px; height: 2px; background: var(--accent2); }
+    .hero-desc {
+      max-width: 560px; color: var(--muted);
+      font-size: 1rem; line-height: 1.8; margin-bottom: 40px;
+    }
+    .hero-desc strong { color: var(--text); }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 60px; }
+    .btn-primary-custom {
+      background: var(--accent); color: var(--bg);
+      padding: 14px 32px; border-radius: 8px;
+      font-weight: 700; font-size: 0.9rem;
+      border: none; cursor: pointer;
+      transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary-custom:hover { box-shadow: 0 0 30px rgba(0,245,196,0.4); transform: translateY(-2px); color: var(--bg); }
+    .btn-outline-custom {
+      background: transparent; color: var(--text);
+      padding: 14px 32px; border-radius: 8px;
+      font-weight: 600; font-size: 0.9rem;
+      border: 1px solid var(--border); cursor: pointer;
+      transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-outline-custom:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .hero-stats { display: flex; gap: 40px; flex-wrap: wrap; }
+    .stat-item { }
+    .stat-num { font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1; font-family: var(--font-mono); }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 4px; letter-spacing: 1px; text-transform: uppercase; }
+    .hero-right { position: relative; }
+    .terminal-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    .terminal-header {
+      background: var(--bg2); padding: 12px 16px;
+      display: flex; align-items: center; gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot-r { background: #ff5f57; } .dot-y { background: #febc2e; } .dot-g { background: #28c840; }
+    .terminal-title { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); margin-left: 8px; }
+    .terminal-body { padding: 24px; font-family: var(--font-mono); font-size: 0.82rem; line-height: 2; }
+    .t-line { display: flex; gap: 8px; }
+    .t-prompt { color: var(--accent); }
+    .t-cmd { color: var(--text); }
+    .t-output { color: var(--muted); padding-left: 16px; }
+    .t-highlight { color: var(--accent2); }
+    .t-purple { color: #a78bfa; }
+    .t-green { color: var(--accent); }
+    .floating-chip {
+      position: absolute;
+      background: var(--bg3); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 50px;
+      font-size: 0.78rem; font-weight: 600;
+      display: flex; align-items: center; gap: 6px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      white-space: nowrap;
+    }
+    .chip-1 { top: -20px; right: 20px; animation: float 5s ease-in-out infinite 0.5s; }
+    .chip-2 { bottom: 20px; left: -30px; animation: float 5s ease-in-out infinite 1s; }
+    .chip-3 { top: 40%; right: -20px; animation: float 5s ease-in-out infinite 1.5s; }
+    .chip-icon { color: var(--accent); }
+
+    /* SECTION */
+    .section { padding: 100px 0; }
+    .section-alt { background: var(--bg2); }
+    .section-label {
+      font-family: var(--font-mono); font-size: 0.75rem;
+      color: var(--accent); letter-spacing: 3px;
+      text-transform: uppercase; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-label::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--accent); opacity: 0.4; }
+    .section-title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -1px; margin-bottom: 16px; }
+    .section-sub { color: var(--muted); max-width: 560px; }
+
+    /* SKILLS */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 48px; }
+    .skill-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px;
+      transition: all 0.3s ease; position: relative; overflow: hidden;
+    }
+    .skill-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+    .skill-card:hover { border-color: rgba(0,245,196,0.2); transform: translateY(-4px); }
+    .skill-card:hover::before { opacity: 1; }
+    .skill-card-icon {
+      width: 44px; height: 44px;
+      background: rgba(0,245,196,0.08); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; color: var(--accent); margin-bottom: 16px;
+    }
+    .skill-card h5 { font-size: 0.95rem; font-weight: 700; margin-bottom: 12px; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .skill-tag {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      color: var(--muted); padding: 3px 10px; border-radius: 50px;
+      font-size: 0.75rem; font-family: var(--font-mono);
+    }
+    .skill-tag.hot { background: rgba(0,245,196,0.08); border-color: rgba(0,245,196,0.2); color: var(--accent); }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; margin-top: 48px; }
+    .project-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .project-card:hover { transform: translateY(-6px); border-color: rgba(0,245,196,0.2); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .project-thumb {
+      height: 200px; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; cursor: pointer;
+    }
+    .project-thumb img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.4s ease, opacity 0.3s ease;
+      opacity: 0.9;
+    }
+    .project-thumb:hover img { transform: scale(1.05); opacity: 1; }
+    .project-thumb-icon { font-size: 4rem; opacity: 0.3; position: relative; z-index: 1; }
+    .project-thumb-label {
+      position: absolute; bottom: 12px; right: 12px; z-index: 2;
+      background: rgba(0,0,0,0.75); border: 1px solid var(--border);
+      padding: 4px 12px; border-radius: 50px;
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--text);
+      backdrop-filter: blur(6px);
+    }
+    .project-thumb .upload-hint {
+      position: absolute; inset: 0; z-index: 3;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      background: rgba(0,0,0,0.6); opacity: 0;
+      transition: opacity 0.3s ease;
+      font-size: 0.78rem; color: var(--accent); font-family: var(--font-mono);
+      cursor: pointer;
+    }
+    .project-thumb .upload-hint i { font-size: 1.6rem; }
+    .project-thumb:hover .upload-hint { opacity: 1; }
+    .project-thumb input[type="file"] { display: none; }
+    .project-body { padding: 24px; }
+    .project-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .project-tag {
+      background: rgba(0,245,196,0.08); border: 1px solid rgba(0,245,196,0.2);
+      color: var(--accent); padding: 2px 10px; border-radius: 50px;
+      font-size: 0.72rem; font-family: var(--font-mono); font-weight: 600;
+    }
+    .project-tag.orange { background: rgba(255,107,53,0.08); border-color: rgba(255,107,53,0.2); color: var(--accent2); }
+    .project-tag.purple { background: rgba(124,58,237,0.08); border-color: rgba(124,58,237,0.2); color: #a78bfa; }
+    .project-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .project-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.7; margin-bottom: 16px; }
+    .project-value {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent2);
+    }
+
+    /* CONTACT */
+    .contact-wrap {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 20px; padding: 60px;
+      text-align: center; position: relative; overflow: hidden;
+      margin-top: 48px;
+    }
+    .contact-wrap::before {
+      content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,245,196,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .contact-title { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; margin-bottom: 16px; }
+    .contact-sub { color: var(--muted); max-width: 500px; margin: 0 auto 40px; }
+    .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
+    .contact-link {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--bg2); border: 1px solid var(--border);
+      padding: 12px 24px; border-radius: 10px;
+      font-size: 0.88rem; transition: all 0.3s ease;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .contact-link i { font-size: 1.1rem; }
+    .available-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,245,196,0.06); border: 1px solid rgba(0,245,196,0.2);
+      color: var(--accent); padding: 8px 20px; border-radius: 50px;
+      font-family: var(--font-mono); font-size: 0.8rem;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0; text-align: center;
+    }
+    footer p { color: var(--muted); font-size: 0.82rem; font-family: var(--font-mono); }
+
+    /* REVEAL ANIM */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    @media(max-width:991px) {
+      .hero-right { display: none; }
+      .nav-links { display: none; }
+    }
+    @media(max-width:576px) {
+      .contact-wrap { padding: 32px 20px; }
+      .hero-stats { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="container nav-inner">
+    <div class="nav-logo"><span>~/</span>sugar-rey<span>.dev</span></div>
+    <div class="nav-links">
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta">Hire Me</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7 hero-content">
+        <div class="hero-badge"><span class="badge-dot"></span> AVAILABLE FOR HIRE</div>
+        <h1 class="hero-name">Sugar Rey<br /><span class="accent">Alesna</span></h1>
+        <div class="hero-title-row">
+          <span class="hero-role">AUTOMATION & AI SPECIALIST</span>
+          <div class="hero-divider"></div>
+        </div>
+        <p class="hero-desc">
+          I build <strong>automated systems</strong> that make businesses run smarter.
+          From <strong>GoHighLevel CRM workflows</strong> to <strong>n8n & Make.com pipelines</strong> —
+          I turn manual, repetitive work into hands-free operations using AI and automation.
+        </p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn-primary-custom">View My Work <i class="bi bi-arrow-right"></i></a>
+          <a href="#contact" class="btn-outline-custom">Let's Talk <i class="bi bi-chat"></i></a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><div class="stat-num">7+</div><div class="stat-label">Projects Built</div></div>
+          <div class="stat-item"><div class="stat-num">5</div><div class="stat-label">Platforms</div></div>
+          <div class="stat-item"><div class="stat-num">PHP</div><div class="stat-label">Dev Background</div></div>
+        </div>
+      </div>
+      <div class="col-lg-5 hero-right">
+        <div style="position:relative;padding:40px;">
+          <div class="terminal-card">
+            <div class="terminal-header">
+              <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+              <span class="terminal-title">automation-stack.sh</span>
+            </div>
+            <div class="terminal-body">
+              <div class="t-line"><span class="t-prompt">$</span><span class="t-cmd">whoami</span></div>
+              <div class="t-output t-green">sugar-rey-alesna</div>
+              <div class="t-line" style="margin-top:8px"><span class="t-prompt">$</span><span class="t-cmd">cat skills.txt</span></div>
+              <div class="t-output"><span class="t-highlight">automation:</span> n8n, Make.com, GHL</div>
+              <div class="t-output"><span class="t-highlight">ai_tools:</span> Claude, ChatGPT</div>
+              <div class="t-output"><span class="t-highlight">dev:</span> PHP, Laravel, MySQL</div>
+              <div class="t-output"><span class="t-highlight">design:</span> Canva, Notion</div>
+              <div class="t-line" style="margin-top:8px"><span class="t-prompt">$</span><span class="t-cmd">./run --hire-me</span></div>
+              <div class="t-output t-green">✓ Ready to automate your business</div>
+              <div class="t-output t-purple">✓ Available immediately</div>
+            </div>
+          </div>
+          <div class="floating-chip chip-1"><span class="chip-icon"><i class="bi bi-lightning-charge-fill"></i></span>GoHighLevel</div>
+          <div class="floating-chip chip-2"><span class="chip-icon"><i class="bi bi-gear-fill"></i></span>n8n Expert</div>
+          <div class="floating-chip chip-3"><span class="chip-icon"><i class="bi bi-robot"></i></span>AI Tools</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section section-alt" id="skills">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">What I Know</div>
+      <h2 class="section-title">Skills & Tools</h2>
+      <p class="section-sub">A full stack of automation, AI, and development tools — built through real projects, not just tutorials.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal reveal-delay-1">
+        <div class="skill-card-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+        <h5>Automation Platforms</h5>
+        <div class="skill-tags">
+          <span class="skill-tag hot">n8n</span>
+          <span class="skill-tag hot">Make.com</span>
+          <span class="skill-tag hot">GoHighLevel</span>
+          <span class="skill-tag">Zapier</span>
+          <span class="skill-tag">Webhooks</span>
+          <span class="skill-tag">API Integrations</span>
+        </div>
+      </div>
+      <div class="skill-card reveal reveal-delay-2">
+        <div class="skill-card-icon"><i class="bi bi-robot"></i></div>
+        <h5>AI & Prompt Engineering</h5>
+        <div class="skill-tags">
+          <span class="skill-tag hot">Claude AI</span>
+          <span class="skill-tag hot">ChatGPT</span>
+          <span class="skill-tag hot">GHL AI Bot</span>
+          <span class="skill-tag">Prompt Engineering</span>
+          <span class="skill-tag">AI Content Creation</span>
+          <span class="skill-tag">ElevenLabs</span>
+        </div>
+      </div>
+      <div class="skill-card reveal reveal-delay-3">
+        <div class="skill-card-icon"><i class="bi bi-diagram-3-fill"></i></div>
+        <h5>CRM & Operations</h5>
+        <div class="skill-tags">
+          <span class="skill-tag hot">GoHighLevel CRM</span>
+          <span class="skill-tag hot">Notion</span>
+          <span class="skill-tag">Trello</span>
+          <span class="skill-tag">ClickUp</span>
+          <span class="skill-tag">Airtable</span>
+          <span class="skill-tag">Lead Management</span>
+        </div>
+      </div>
+      <div class="skill-card reveal reveal-delay-1">
+        <div class="skill-card-icon"><i class="bi bi-code-slash"></i></div>
+        <h5>Development</h5>
+        <div class="skill-tags">
+          <span class="skill-tag hot">PHP</span>
+          <span class="skill-tag hot">Laravel</span>
+          <span class="skill-tag hot">MySQL</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">HTML/CSS</span>
+          <span class="skill-tag">REST APIs</span>
+        </div>
+      </div>
+      <div class="skill-card reveal reveal-delay-2">
+        <div class="skill-card-icon"><i class="bi bi-table"></i></div>
+        <h5>Data & Productivity</h5>
+        <div class="skill-tags">
+          <span class="skill-tag hot">Google Sheets</span>
+          <span class="skill-tag">VLOOKUP</span>
+          <span class="skill-tag">Pivot Tables</span>
+          <span class="skill-tag">Google Drive</span>
+          <span class="skill-tag">Gmail Automation</span>
+          <span class="skill-tag">Microsoft Office</span>
+        </div>
+      </div>
+      <div class="skill-card reveal reveal-delay-3">
+        <div class="skill-card-icon"><i class="bi bi-palette-fill"></i></div>
+        <h5>Design & Content</h5>
+        <div class="skill-tags">
+          <span class="skill-tag hot">Canva</span>
+          <span class="skill-tag">eBook Design</span>
+          <span class="skill-tag">Social Media Graphics</span>
+          <span class="skill-tag">Notion Templates</span>
+          <span class="skill-tag">Loom</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">What I've Built</div>
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-sub">Real working systems built from scratch — not just tutorials. Each project solves a real business problem.</p>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-thumb" style="background:url('https://i.imgur.com/lQIJA5a.png') center/cover no-repeat;">
+          <i class="bi bi-people-fill project-thumb-icon"></i>
+          <div class="upload-hint" onclick="triggerUpload(0)"><i class="bi bi-cloud-arrow-up"></i>Click to add screenshot</div>
+          <input type="file" id="proj-upload-0" accept="image/*" onchange="setProjectImg(this,0)">
+          <span class="project-thumb-label">GoHighLevel</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag purple">GoHighLevel</span><span class="project-tag purple">AI Bot</span><span class="project-tag">CRM</span></div>
+          <h5 class="project-title">AI Lead Qualifier System</h5>
+          <p class="project-desc">Full agency-level GHL build that captures leads, starts an AI conversation via Conversation AI bot, scores by budget across 5 branches, and routes into Hot/Warm/Cold paths with SMS nurture, email alerts, and CRM tagging.</p>
+          <div class="project-value"><i class="bi bi-currency-dollar"></i> Market value: $200–500 client build</div>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-thumb" style="background:url('https://i.imgur.com/cOf8vUC.png') center/cover no-repeat;">
+          <i class="bi bi-envelope-fill project-thumb-icon"></i>
+          <div class="upload-hint" onclick="triggerUpload(1)"><i class="bi bi-cloud-arrow-up"></i>Click to add screenshot</div>
+          <input type="file" id="proj-upload-1" accept="image/*" onchange="setProjectImg(this,1)">
+          <div class="upload-hint" onclick="triggerUpload(4)"><i class="bi bi-cloud-arrow-up"></i>Click to add screenshot</div>
+          <input type="file" id="proj-upload-4" accept="image/*" onchange="setProjectImg(this,4)">
+          <span class="project-thumb-label">n8n</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">n8n</span><span class="project-tag">Gmail</span><span class="project-tag">Webhooks</span></div>
+          <h5 class="project-title">Email Drip Campaign Automation</h5>
+          <p class="project-desc">Advanced 7-day email sequence triggered by webhook. Includes email validation with branching, Telegram error alerts, data persistence across timed delays, custom JavaScript processing, and Google Sheets CRM logging.</p>
+          <div class="project-value"><i class="bi bi-currency-dollar"></i> Market value: $300–600 client build</div>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-3">
+        <div class="project-thumb" style="background:url('https://i.imgur.com/UL5tT01.png') center/cover no-repeat;">
+          <i class="bi bi-send-fill project-thumb-icon"></i>
+          <div class="upload-hint" onclick="triggerUpload(2)"><i class="bi bi-cloud-arrow-up"></i>Click to add screenshot</div>
+          <input type="file" id="proj-upload-2" accept="image/*" onchange="setProjectImg(this,2)">
+          <span class="project-thumb-label">Make.com</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag orange">Make.com</span><span class="project-tag">Telegram</span><span class="project-tag">Sheets</span></div>
+          <h5 class="project-title">Telegram Post Scheduler</h5>
+          <p class="project-desc">Automated social media scheduling system using Make.com. Reads a Google Sheets content calendar, filters today's posts, publishes to Telegram automatically, updates post status to Sent, and sends a Gmail delivery report.</p>
+          <div class="project-value"><i class="bi bi-currency-dollar"></i> Market value: $100–200 client build</div>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-thumb" style="background:url('https://i.imgur.com/8DYIKcd.png') center/cover no-repeat;">
+          <i class="bi bi-grid-fill project-thumb-icon"></i>
+          <div class="upload-hint" onclick="triggerUpload(3)"><i class="bi bi-cloud-arrow-up"></i>Click to add screenshot</div>
+          <input type="file" id="proj-upload-3" accept="image/*" onchange="setProjectImg(this,3)">
+          <span class="project-thumb-label">Notion</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">Notion</span><span class="project-tag">Systems</span><span class="project-tag">CRM</span></div>
+          <h5 class="project-title">Agency OS — Notion System</h5>
+          <p class="project-desc">Complete agency operating system in Notion with 8 modules: Executive Dashboard, Client CRM, Projects, AI Prompt Library, SOPs, Content System, Automation Hub, and Analytics. Template-ready for client delivery.</p>
+          <div class="project-value"><i class="bi bi-currency-dollar"></i> Market value: $200–500 template</div>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-thumb" style="background:url('https://i.imgur.com/QrHfH0k.png') center/cover no-repeat;">
+          <i class="bi bi-folder-fill project-thumb-icon"></i>
+          <span class="project-thumb-label">n8n</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">n8n</span><span class="project-tag">Google Drive</span><span class="project-tag">Sheets</span></div>
+          <h5 class="project-title">Course Content Organizer</h5>
+          <p class="project-desc">Monitors a Google Drive folder for new uploads, automatically extracts file metadata — name, type, date, link — and logs everything into a structured Google Sheets database. Eliminates manual file tracking entirely.</p>
+          <div class="project-value"><i class="bi bi-check-circle"></i> Live & published workflow</div>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-thumb" style="background:url('https://i.imgur.com/Iy30Gtv.png') center/cover no-repeat;">
+          <i class="bi bi-window-fullscreen project-thumb-icon"></i>
+          <span class="project-thumb-label">GoHighLevel</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag purple">GoHighLevel</span><span class="project-tag purple">Funnel</span><span class="project-tag">Landing Page</span></div>
+          <h5 class="project-title">AutoFlow.ai — Funnel Landing Page</h5>
+          <p class="project-desc">Built a conversion-focused AI automation agency landing page inside GoHighLevel from scratch. Features a dark-themed design, strategic headline, social proof metrics (120+ clients, $4.2M revenue, 98% retention), and clear CTA structure optimized for lead capture.</p>
+          <div class="project-value"><i class="bi bi-currency-dollar"></i> Market value: $300–800 client build</div>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-3">
+        <div class="project-thumb" style="background:url('https://i.imgur.com/j2wRhc8.png') center/cover no-repeat;">
+          <i class="bi bi-hdd-network-fill project-thumb-icon"></i>
+          <div class="upload-hint" onclick="triggerUpload(5)"><i class="bi bi-cloud-arrow-up"></i>Click to add screenshot</div>
+          <input type="file" id="proj-upload-5" accept="image/*" onchange="setProjectImg(this,5)">
+          <span class="project-thumb-label">PHP / MySQL</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag orange">PHP</span><span class="project-tag orange">Laravel</span><span class="project-tag orange">MySQL</span></div>
+          <h5 class="project-title">ICT Asset Management System</h5>
+          <p class="project-desc">Full web-based system for St. Paul University Dumaguete. Manages ICT assets and job orders with role-based access for Admin and Technician users. Built from scratch as capstone project.</p>
+          <div class="project-value"><i class="bi bi-mortarboard"></i> Capstone Project — SPUD</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Let's Work Together</h2>
+      <p class="section-sub">Looking for someone to automate your business operations or build your next system? I'm available.</p>
+    </div>
+    <div class="contact-wrap reveal">
+      <div class="available-badge" style="margin-bottom:24px"><span class="badge-dot"></span> OPEN TO WORK — AVAILABLE IMMEDIATELY</div>
+      <h3 class="contact-title">Ready to automate<br /><span style="color:var(--accent)">your business?</span></h3>
+      <p class="contact-sub">Whether it's a GHL funnel, an n8n workflow, a Make.com automation, or a full Notion system — let's build it together.</p>
+      <div class="contact-links">
+        <a href="mailto:alesnasugarrey@gmail.com" class="contact-link"><i class="bi bi-envelope-fill"></i> alesnasugarrey@gmail.com</a>
+        <a href="tel:+639624838678" class="contact-link"><i class="bi bi-telephone-fill"></i> +63 962 483 8678</a>
+        <a href="https://github.com/" target="_blank" class="contact-link"><i class="bi bi-github"></i> GitHub</a>
+        <a href="https://linkedin.com/" target="_blank" class="contact-link"><i class="bi bi-linkedin"></i> LinkedIn</a>
+      </div>
+      <a href="mailto:alesnasugarrey@gmail.com" class="btn-primary-custom" style="display:inline-flex">
+        Send Me a Message <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>© <span id="yr"></span> Sugar Rey Alesna — Built with automation in mind 🤖</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', scrollY > 60);
+  });
+
+  // Reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => obs.observe(el));
+
+
+  function triggerUpload(idx) {
+    document.getElementById('proj-upload-' + idx).click();
+  }
+  function setProjectImg(input, idx) {
+    if (!input.files || !input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const thumb = input.closest('.project-thumb');
+      // Remove existing img if any
+      const existing = thumb.querySelector('img');
+      if (existing) existing.remove();
+      const img = document.createElement('img');
+      img.src = e.target.result;
+      thumb.insertBefore(img, thumb.firstChild);
+      // Hide the icon
+      const icon = thumb.querySelector('.project-thumb-icon');
+      if (icon) icon.style.display = 'none';
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+
+  // Year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
